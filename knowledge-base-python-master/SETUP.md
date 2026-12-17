@@ -32,12 +32,12 @@ docker compose ps
 
 | 服务 | 端口 | 账号/密码 |
 |------|------|----------|
-| MySQL | 3306 | root / root123456 |
+| MySQL | 3306 | root / <YOUR_PASSWORD> |
 | Redis | 6379 | 无密码 |
 | Elasticsearch | 9200 | elastic / elastic123 |
 | MongoDB | 27017 | 无认证 |
-| Neo4j | 7687 (Bolt), 7474 (HTTP) | neo4j / neo4j123 |
-| MinIO | 9000 (API), 9001 (Console) | rustfs / rustfs123 |
+| Neo4j | 7687 (Bolt), 7474 (HTTP) | neo4j / <YOUR_PASSWORD> |
+| MinIO | 9000 (API), 9001 (Console) | rustfs / <YOUR_PASSWORD> |
 
 ---
 
@@ -97,7 +97,7 @@ APP_DEBUG=true
 APP_PORT=8080
 
 # JWT
-JWT_SECRET=knowledge-base-secret-key-for-jwt-token-generation-must-be-long-enough
+JWT_SECRET=<CHANGE_ME_TO_LONG_RANDOM_SECRET>
 JWT_EXPIRATION=7200          # Access Token 有效期（秒）
 JWT_REFRESH_EXPIRATION=604800 # Refresh Token 有效期（秒）
 
@@ -105,7 +105,7 @@ JWT_REFRESH_EXPIRATION=604800 # Refresh Token 有效期（秒）
 MYSQL_HOST=127.0.0.1
 MYSQL_PORT=3306
 MYSQL_USER=root
-MYSQL_PASSWORD=root123456
+MYSQL_PASSWORD=<YOUR_PASSWORD>
 
 # Redis
 REDIS_HOST=127.0.0.1
@@ -126,12 +126,12 @@ MONGO_DB=knowledge_base
 # Neo4j
 NEO4J_URI=bolt://127.0.0.1:7687
 NEO4J_USER=neo4j
-NEO4J_PASSWORD=neo4j123
+NEO4J_PASSWORD=<YOUR_PASSWORD>
 
 # S3 / MinIO
 S3_ENDPOINT=http://127.0.0.1:9000
 S3_ACCESS_KEY=rustfs
-S3_SECRET_KEY=rustfs123
+S3_SECRET_KEY=<YOUR_PASSWORD>
 S3_BUCKET=knowledge-base
 S3_REGION=us-east-1
 S3_USE_SSL=false
@@ -330,7 +330,7 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 确认 MySQL 已启动且 `.env` 中的配置正确：
 ```bash
 docker compose up -d mysql
-mysql -h 127.0.0.1 -P 3306 -u root -proot123456 -e "SHOW DATABASES;"
+mysql -h 127.0.0.1 -P 3306 -u root -p<YOUR_PASSWORD> -e "SHOW DATABASES;"
 ```
 
 ### Q: 登录接口返回 401 "未授权，请先登录"

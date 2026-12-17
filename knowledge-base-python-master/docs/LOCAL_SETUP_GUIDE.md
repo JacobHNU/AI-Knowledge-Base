@@ -99,20 +99,20 @@ brew services start mysql@8.0
 设置 root 密码：
 
 ```bash
-mysql -uroot -e "ALTER USER 'root'@'localhost' IDENTIFIED BY 'root123456'; FLUSH PRIVILEGES;"
+mysql -uroot -e "ALTER USER 'root'@'localhost' IDENTIFIED BY '<YOUR_PASSWORD>'; FLUSH PRIVILEGES;"
 ```
 
 **Windows：**
 
 1. 访问 https://dev.mysql.com/downloads/mysql/ 下载 MySQL Installer（选 8.0 版本）
 2. 运行安装程序，选择 "Developer Default" 安装类型
-3. 安装过程中设置 root 密码为 `root123456`
+3. 安装过程中设置 root 密码为 `<YOUR_PASSWORD>`
 4. 安装完成后 MySQL 会作为 Windows 服务自动启动
 
 验证：
 
 ```bash
-mysql -uroot -proot123456 -e "SELECT VERSION();"
+mysql -uroot -p<YOUR_PASSWORD> -e "SELECT VERSION();"
 ```
 
 ### 3.2 Redis
@@ -213,7 +213,7 @@ mongosh --eval "db.adminCommand('ping')"
 
 ```bash
 brew install neo4j
-neo4j-admin dbms set-initial-password neo4j123
+neo4j-admin dbms set-initial-password <YOUR_PASSWORD>
 brew services start neo4j
 ```
 
@@ -223,7 +223,7 @@ brew services start neo4j
 2. 解压到本地目录（如 `C:\neo4j`）
 3. 在命令行中进入 `C:\neo4j` 目录，执行：
    ```bash
-   bin\neo4j-admin.bat dbms set-initial-password neo4j123
+   bin\neo4j-admin.bat dbms set-initial-password <YOUR_PASSWORD>
    bin\neo4j.bat console
    ```
    或执行 `bin\neo4j.bat windows-service install` 安装为 Windows 服务后启动
@@ -231,7 +231,7 @@ brew services start neo4j
 验证：
 
 ```bash
-cypher-shell -u neo4j -p neo4j123 "RETURN 1;"
+cypher-shell -u neo4j -p <YOUR_PASSWORD> "RETURN 1;"
 ```
 
 ### 3.6 MinIO
@@ -241,7 +241,7 @@ cypher-shell -u neo4j -p neo4j123 "RETURN 1;"
 ```bash
 brew install minio/stable/minio
 mkdir -p ~/minio-data
-MINIO_ROOT_USER=rustfs MINIO_ROOT_PASSWORD=rustfs123 minio server ~/minio-data --console-address ":9001" &
+MINIO_ROOT_USER=rustfs MINIO_ROOT_PASSWORD=<YOUR_PASSWORD> minio server ~/minio-data --console-address ":9001" &
 ```
 
 **Windows：**
@@ -252,7 +252,7 @@ MINIO_ROOT_USER=rustfs MINIO_ROOT_PASSWORD=rustfs123 minio server ~/minio-data -
 4. 打开命令行，设置环境变量并启动：
    ```bash
    set MINIO_ROOT_USER=rustfs
-   set MINIO_ROOT_PASSWORD=rustfs123
+   set MINIO_ROOT_PASSWORD=<YOUR_PASSWORD>
    C:\minio\minio.exe server C:\minio\data --console-address ":9001"
    ```
 
@@ -276,7 +276,7 @@ brew services start rabbitmq
 添加管理员用户：
 
 ```bash
-rabbitmqctl add_user admin susan123
+rabbitmqctl add_user admin <YOUR_PASSWORD>
 rabbitmqctl set_user_tags admin administrator
 rabbitmqctl set_permissions -p / admin ".*" ".*" ".*"
 ```
@@ -291,7 +291,7 @@ rabbitmqctl set_permissions -p / admin ".*" ".*" ".*"
    rabbitmq-plugins.bat enable rabbitmq_management
    rabbitmq-service.bat start
 
-   rabbitmqctl.bat add_user admin susan123
+   rabbitmqctl.bat add_user admin <YOUR_PASSWORD>
    rabbitmqctl.bat set_user_tags admin administrator
    rabbitmqctl.bat set_permissions -p / admin ".*" ".*" ".*"
    ```
@@ -311,7 +311,7 @@ rabbitmqctl status
 **macOS / Linux：**
 
 ```bash
-mysql -uroot -proot123456 <<'SQL'
+mysql -uroot -p<YOUR_PASSWORD> <<'SQL'
 CREATE DATABASE IF NOT EXISTS kb_user       DEFAULT CHARSET utf8mb4 COLLATE utf8mb4_unicode_ci;
 CREATE DATABASE IF NOT EXISTS kb_document   DEFAULT CHARSET utf8mb4 COLLATE utf8mb4_unicode_ci;
 CREATE DATABASE IF NOT EXISTS kb_search     DEFAULT CHARSET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -327,7 +327,7 @@ SQL
 
 **Windows：**
 
-打开 MySQL 命令行客户端（开始菜单搜索 "MySQL Command Line Client"），逐条执行上述 SQL。或者使用 Navicat / DBeaver 等可视化工具，连接 `127.0.0.1:3306`，用户名 `root`，密码 `root123456`，执行上述 SQL。
+打开 MySQL 命令行客户端（开始菜单搜索 "MySQL Command Line Client"），逐条执行上述 SQL。或者使用 Navicat / DBeaver 等可视化工具，连接 `127.0.0.1:3306`，用户名 `root`，密码 `<YOUR_PASSWORD>`，执行上述 SQL。
 
 看到 9 个 `kb_` 开头的数据库即表示创建成功。
 
@@ -342,7 +342,7 @@ uv run alembic upgrade head
 ### 4.3 初始化 MinIO 存储桶
 
 1. 浏览器打开 http://127.0.0.1:9001
-2. 登录：用户名 `rustfs`，密码 `rustfs123`
+2. 登录：用户名 `rustfs`，密码 `<YOUR_PASSWORD>`
 3. 点击 "Buckets" → "Create Bucket"，名称填写 `knowledge-dev`
 
 > Elasticsearch 索引会在后端首次启动时自动创建，无需手动操作。
@@ -372,7 +372,7 @@ copy .env.example .env
 MYSQL_HOST=127.0.0.1
 MYSQL_PORT=3306
 MYSQL_USER=root
-MYSQL_PASSWORD=root123456
+MYSQL_PASSWORD=<YOUR_PASSWORD>
 
 # ── Redis ──
 REDIS_HOST=127.0.0.1
@@ -396,12 +396,12 @@ MONGO_DB=knowledge_base
 # ── Neo4j ──
 NEO4J_URI=bolt://127.0.0.1:7687
 NEO4J_USER=neo4j
-NEO4J_PASSWORD=neo4j123
+NEO4J_PASSWORD=<YOUR_PASSWORD>
 
 # ── MinIO / S3 ──
 S3_ENDPOINT=http://127.0.0.1:9000
 S3_ACCESS_KEY=rustfs
-S3_SECRET_KEY=rustfs123
+S3_SECRET_KEY=<YOUR_PASSWORD>
 S3_BUCKET=knowledge-dev
 S3_REGION=us-east-1
 S3_USE_SSL=false
@@ -410,7 +410,7 @@ S3_USE_SSL=false
 RABBITMQ_HOST=127.0.0.1
 RABBITMQ_PORT=5672
 RABBITMQ_USER=admin
-RABBITMQ_PASSWORD=susan123
+RABBITMQ_PASSWORD=<YOUR_PASSWORD>
 
 # ── Celery ──
 CELERY_BROKER_URL=redis://127.0.0.1:6379/3
@@ -487,7 +487,7 @@ uv pip install pymupdf
 MYSQL_HOST=127.0.0.1
 MYSQL_PORT=3306
 MYSQL_USER=root
-MYSQL_PASSWORD=root123456
+MYSQL_PASSWORD=<YOUR_PASSWORD>
 REDIS_HOST=127.0.0.1
 REDIS_PORT=6379
 REDIS_DB=2
@@ -498,17 +498,17 @@ MONGO_PORT=27017
 MONGO_DB=knowledge_base
 NEO4J_URI=bolt://127.0.0.1:7687
 NEO4J_USER=neo4j
-NEO4J_PASSWORD=neo4j123
+NEO4J_PASSWORD=<YOUR_PASSWORD>
 S3_ENDPOINT=http://127.0.0.1:9000
 S3_ACCESS_KEY=rustfs
-S3_SECRET_KEY=rustfs123
+S3_SECRET_KEY=<YOUR_PASSWORD>
 S3_BUCKET=knowledge-dev
 S3_REGION=us-east-1
 S3_USE_SSL=false
 RABBITMQ_HOST=127.0.0.1
 RABBITMQ_PORT=5672
 RABBITMQ_USER=admin
-RABBITMQ_PASSWORD=susan123
+RABBITMQ_PASSWORD=<YOUR_PASSWORD>
 CELERY_BROKER_URL=redis://127.0.0.1:6379/3
 CELERY_RESULT_BACKEND=redis://127.0.0.1:6379/3
 ```
@@ -607,8 +607,8 @@ Can't connect to MySQL server on '127.0.0.1'
 
 - **macOS**：`brew services list | grep mysql` 确认运行状态
 - **Windows**：通过 `services.msc` 确认 MySQL 服务状态
-- 确认 `.env` 中 `MYSQL_PASSWORD=root123456`
-- 测试：`mysql -uroot -proot123456`
+- 确认 `.env` 中 `MYSQL_PASSWORD=<YOUR_PASSWORD>`
+- 测试：`mysql -uroot -p<YOUR_PASSWORD>`
 
 ### Redis 连接失败
 
@@ -671,7 +671,7 @@ uv sync
 
 ### Alembic 迁移失败
 
-1. 确认 9 个数据库已创建：`mysql -uroot -proot123456 -e "SHOW DATABASES;"`
+1. 确认 9 个数据库已创建：`mysql -uroot -p<YOUR_PASSWORD> -e "SHOW DATABASES;"`
 2. 确认 `.env` 中 MySQL 密码正确
 3. 重试：`uv run alembic upgrade head`
 
@@ -697,7 +697,7 @@ uv pip install pymupdf
 ### 知识图谱无法使用（Neo4j 未连接）
 
 ```bash
-cypher-shell -u neo4j -p neo4j123 "RETURN 1;"
+cypher-shell -u neo4j -p <YOUR_PASSWORD> "RETURN 1;"
 ```
 
 - **macOS**：`brew services list | grep neo4j`

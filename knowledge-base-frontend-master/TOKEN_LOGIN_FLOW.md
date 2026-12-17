@@ -96,7 +96,7 @@ request.interceptors.request.use((config) => {
 ```bash
 curl -X POST http://localhost:8080/api/auth/auth/login \
   -H "Content-Type: application/json" \
-  -d '{"username": "admin", "password": "123456"}'
+  -d '{"username": "admin", "password": "<YOUR_PASSWORD>"}'
 ```
 
 **预期响应：**
